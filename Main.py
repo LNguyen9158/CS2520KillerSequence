@@ -13,16 +13,24 @@ Date Last Updated: 11/6/26
 
 
 
+password = "password"
 
+Bookmarks = {}
 
+def addNote():
 
-
-
-
-
+def removeNote():
 
 def main():
-    "Main method"
+    #"Main method"
+    tries = 0
+    userpassword = input("Please enter password: ")
+    while tries != 3:
+        if userpassword == password:
+            print("Welcome")
+        else:
+            print("Try Again")
+            tries += 1
 
 if __name__ == '__main__':
     main()
