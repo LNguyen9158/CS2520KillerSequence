@@ -9,28 +9,17 @@ Project Description:
 Date Last Updated: 11/13/26
 """
 # import tkinter
-import HelperMethods as hm
+import HelperMethods as hm #import methods and access as hm
+# import Bookmark #import class
 
 password = "password" #user's saved password; currently has placeholder
+bookmarks = [] #will hold list of bookmark objs
 
-Bookmarks = {} #dict; NOTE: will change to key = "story title", values: [ch, note] later (to associate notes w/specific story)
-Notes = [] 
-
-def makeNote():
-    newNote = input("Make a note: ")
-    Notes.append(newNote)
-    return 1
-
-def removeBookmark():
-    key = input("Enter name of book:")
-    del Bookmarks[key]
-    return 1
-    
-def addBookmark():
-    key = input("Enter name of book: ")
-    value = input("Enter chapter or page number (e.g. ch. # or pg. #): ")
-    Bookmarks.update({key:value})
-    return 1
+'''NOTE: maybe?
+    method to print whole list (+ contents)
+    method to print specific bookmark contents
+    method to print only list of titles 
+'''
 
 def main():
     "Main method"
@@ -42,16 +31,23 @@ def main():
     if loggedIn:
         print("Welcome")
         option = -1
-        while option != 4:
-            option = int(input("Select an option (Press 1 to add, press 2 to remove, press 3 to create note, press 4 to end session): "))
-            if option == 1:
-                addBookmark()
-            elif option == 2:
-                removeBookmark()
-            elif option == 3:
-                makeNote()
-            elif option == 4:
-                print("Thank you for using this system.")
+        while option != 0:
+            print("1: Add bookmark, 2: Remove bookmark, 3: Create/edit note, 4: Edit chapter")
+            print("0: Quit")
+            try:
+                option = int(input("Select an option: "))
+            except ValueError:
+                print("Not a number")
+            except:
+                print("No")
+            match option:
+                case 0: #quit
+                    print("Thank you for using this system.")
+                    return 0 #end program
+                case 1: #add new bookmark 
+                    hm.addBookmark() #call method to add
+                case _: #random number or something
+                    print("Not available yet")
     
 if __name__ == '__main__':
     main()
