@@ -36,30 +36,22 @@ def main():
     "Main method"
     #NOTE: add section for first time user later 
 
-    tries = 0 #track user attempts to log in 
-    while tries <= 3: #for returning user's 
-        user_password = input("Please enter password: ") #store user's current pw attempt to log in 
-        if user_password == password:
-            print("Welcome")
-            option = -1
-            while option != 4:
-                option = int(input("Select an option (Press 1 to add, press 2 to remove, press 3 to create note, press 4 to end session): "))
-                if option == 1:
-                    addBookmark()
-                elif option == 2:
-                    removeBookmark()
-                elif option == 3:
-                    makeNote()
-                elif option == 4:
-                    print("Thank you for using this system.")
-                    return 0
-        else: #incorrect password entered 
-            print("Try Again")
-            tries += 1 #increment attempts used 
-    else: #3 attempts used up
-        print("Authentication Failed. Come back again later.")
+    #for returning users
+    loggedIn = hm.verifyPassword(password) #will handle verifying user's password to saved one 
 
-print("exited while loop successfully")
-
+    if loggedIn:
+        print("Welcome")
+        option = -1
+        while option != 4:
+            option = int(input("Select an option (Press 1 to add, press 2 to remove, press 3 to create note, press 4 to end session): "))
+            if option == 1:
+                addBookmark()
+            elif option == 2:
+                removeBookmark()
+            elif option == 3:
+                makeNote()
+            elif option == 4:
+                print("Thank you for using this system.")
+    
 if __name__ == '__main__':
     main()
