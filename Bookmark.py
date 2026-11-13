@@ -48,3 +48,15 @@ class Bookmark:
                 self.note = n
             case 2: 
                 self.note += f"\n{n}"
+
+    def returnChapter(self):
+        """
+        Function: returns chapter of current bookmark
+        """
+        return self.chap
+
+    def returnNote(self):
+        """
+        Function: returns note of current bookmark
+        """
+        return self.note
