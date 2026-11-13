@@ -46,6 +46,7 @@ def main():
                     return 0 #end program
                 case 1: #add new bookmark 
                     hm.addBookmark() #call method to add
+                #NOTE: in progress
                 case _: #random number or something
                     print("Not available yet")
     
