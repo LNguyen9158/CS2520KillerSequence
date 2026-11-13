@@ -2,6 +2,7 @@
 File: HelperMethods.py
 Purpose: Holds helper methods for main file
 """
+import Bookmark
 
 def verifyPassword(password): 
     """
@@ -20,3 +21,26 @@ def verifyPassword(password):
     else: #3 attempts used up
         print("Authentication Failed. Come back again later.")
         return False
+
+def addBookmark():
+    """
+    Function: makes a new Bookmark obj using Bookmark class containing title, ch, and note (optional)
+    Return: Bookmark obj of bookmark
+    """
+    title = input("Enter the title: ")
+    ch = input("Enter the chapter info: ")
+    try: 
+        noteDecision = input("Would you like to add a note? (Y/N)\n")
+    except ValueError:
+        print("Try again")
+    except:
+        print("No")
+    else: 
+        noteDecision = noteDecision.lower()
+        match noteDecision:
+            case "y": #add node
+                note = input("Please enter the note:\n")
+                bookmark = Bookmark.Bookmark(title, ch, note)
+            case "n": #no notes
+                bookmark = Bookmark.Bookmark(title, ch)
+    return bookmark
