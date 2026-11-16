@@ -45,7 +45,7 @@ def addBookmark():
                 bookmark = Bookmark.Bookmark(title, ch)
     return bookmark
 
-def removeBookmark():
+def removeBookmark(bookmarks):
     """
     Function: removes an exisitng bookmark from the list.
     Return: 1 if sucessful, otherwise 0
@@ -56,10 +56,8 @@ def removeBookmark():
         if bookmarks[i].lower == title:
             try:
                 del bookmarks[i]
-                return 1
-            else:
+            except:
                 print("Failed to remove.")
-                return 0
 
 def modifyNote():
     """

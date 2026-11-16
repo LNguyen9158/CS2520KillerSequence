@@ -6,7 +6,7 @@ Team Names: Ernesto Gastelum, Leanne Guerrero, Lacey N., Breanna Ramos
 Project Name: Bookmark Database
 Project Description: 
     Database system that stores information of bookmarks. Login, authentication, GUI components.
-Date Last Updated: 11/13/26
+Date Last Updated: 11/16/26
 """
 # import tkinter
 import HelperMethods as hm #import methods and access as hm
@@ -47,12 +47,11 @@ def main():
                 case 1: #add new bookmark 
                     hm.addBookmark() #call method to add
                 case 2: #Removes an exisitng bookmark 
-                    hm.removeBookmark() #call method to remove
+                    hm.removeBookmark(bookmarks) #call method to remove
                 case 3: #Create/modify note
                     hm.modifyNote() #call method to create/modify note
                 case 4: #Edit chapter 
                     hm.modifyChapter() #call method to edit chapter
-                #NOTE: in progress
                 case _: #random number or something
                     print("Not available yet")
     
