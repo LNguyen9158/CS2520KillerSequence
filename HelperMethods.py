@@ -44,3 +44,35 @@ def addBookmark():
             case "n": #no notes
                 bookmark = Bookmark.Bookmark(title, ch)
     return bookmark
+
+def removeBookmark():
+    """
+    Function: removes an exisitng bookmark from the list.
+    Return: 1 if sucessful, otherwise 0
+    """
+    title = input("Enter the title: ")
+
+    for i in range(len(bookmarks)):
+        if bookmarks[i].lower == title:
+            try:
+                del bookmarks[i]
+                return 1
+            else:
+                print("Failed to remove.")
+                return 0
+
+def modifyNote():
+    """
+    Function: adds or modify notes
+    Return: the new/modfied note
+    """
+    #Work in progress
+    return 1
+    
+def modifyChapter():
+    """
+    Function: Changes the chapter of an existing bookmark
+    Return: the neww chapter
+    """
+    #Work in progress
+    return 1
