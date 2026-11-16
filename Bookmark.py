@@ -60,3 +60,9 @@ class Bookmark:
         Function: returns note of current bookmark
         """
         return self.note
+
+    def returnTitle(self):
+        """
+        Function: returns title of current bookmark
+        """
+        return self.title

@@ -53,7 +53,7 @@ def removeBookmark(bookmarks):
     title = input("Enter the title: ")
 
     for i in range(len(bookmarks)):
-        if bookmarks[i].lower == title:
+        if bookmarks[i].returnTitle().lower == title:
             try:
                 del bookmarks[i]
             except:
@@ -70,7 +70,7 @@ def modifyNote():
 def modifyChapter():
     """
     Function: Changes the chapter of an existing bookmark
-    Return: the neww chapter
+    Return: the new chapter
     """
     #Work in progress
     return 1
