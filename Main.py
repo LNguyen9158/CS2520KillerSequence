@@ -46,6 +46,12 @@ def main():
                     return 0 #end program
                 case 1: #add new bookmark 
                     hm.addBookmark() #call method to add
+                case 2: #Removes an exisitng bookmark 
+                    hm.removeBookmark() #call method to remove
+                case 3: #Create/modify note
+                    hm.modifyNote() #call method to create/modify note
+                case 4: #Edit chapter 
+                    hm.modifyChapter() #call method to edit chapter
                 #NOTE: in progress
                 case _: #random number or something
                     print("Not available yet")
