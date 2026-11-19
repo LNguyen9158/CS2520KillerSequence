@@ -3,5 +3,5 @@ Python database system that stores bookmarks and has log in and authentication
 
 # How to Run Code 
 
-# Presentation Link (Let me know if the link doesn't work) 
+# Link to begin working on the presentation (Let me know if the link doesn't work) 
 [Project Presentation] (https://docs.google.com/presentation/d/1IejJtnCp61nqS5qX3s6dG-ilias0rXAioEUR7INuT5A/edit?usp=sharing)
