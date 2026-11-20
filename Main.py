@@ -19,6 +19,7 @@ bookmarks = [] #will hold list of bookmark objs
     method to print whole list (+ contents)
     method to print specific bookmark contents
     method to print only list of titles 
+    read/write to file to save between sessions
 '''
 
 def main():
