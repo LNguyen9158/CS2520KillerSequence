@@ -29,37 +29,39 @@ def main():
     window = GUIComponent.GUIComponent() #make window obj of gui class 
     window.start() #call method to start it 
 
+
+
     #NOTE: add section for first time user later 
 
     #for returning users
-    loggedIn = hm.verifyPassword(password) #will handle verifying user's password to saved one 
+    # loggedIn = hm.verifyPassword(password) #will handle verifying user's password to saved one 
 
-    if loggedIn:
-        print("Welcome")
-        option = -1
-        while option != 0:
-            print("1: Add bookmark, 2: Remove bookmark, 3: Create/edit note, 4: Edit chapter")
-            print("0: Quit")
-            try:
-                option = int(input("Select an option: "))
-            except ValueError:
-                print("Not a number")
-            except:
-                print("No")
-            match option:
-                case 0: #quit
-                    print("Thank you for using this system.")
-                    return 0 #end program
-                case 1: #add new bookmark 
-                    hm.addBookmark() #call method to add
-                case 2: #Removes an exisitng bookmark 
-                    hm.removeBookmark(bookmarks) #call method to remove
-                case 3: #Create/modify note
-                    hm.modifyNote() #call method to create/modify note
-                case 4: #Edit chapter 
-                    hm.modifyChapter() #call method to edit chapter
-                case _: #random number or something
-                    print("Not available yet")
+    # if loggedIn:
+    #     print("Welcome")
+    #     option = -1
+    #     while option != 0:
+    #         print("0: Quit, 1: Add bookmark, 2: Remove bookmark, 3: Create/edit note, 4: Edit chapter")
+            
+    #         try:
+    #             option = int(input("Select an option: "))
+    #         except ValueError:
+    #             print("Not a number")
+    #         except:
+    #             print("No")
+    #         match option:
+    #             case 0: #quit
+    #                 print("Thank you for using this system.")
+    #                 return 0 #end program
+    #             case 1: #add new bookmark 
+    #                 hm.addBookmark() #call method to add
+    #             case 2: #Removes an exisitng bookmark 
+    #                 hm.removeBookmark(bookmarks) #call method to remove
+    #             case 3: #Create/modify note
+    #                 hm.modifyNote() #call method to create/modify note
+    #             case 4: #Edit chapter 
+    #                 hm.modifyChapter() #call method to edit chapter
+    #             case _: #random number or something
+    #                 print("Not available yet")
     
 if __name__ == '__main__':
     main()
