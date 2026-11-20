@@ -10,6 +10,7 @@ Date Last Updated: 11/16/26
 """
 # import tkinter
 import HelperMethods as hm #import methods and access as hm
+import GUIComponent #import class for gui
 # import Bookmark #import class
 
 password = "password" #user's saved password; currently has placeholder
@@ -24,6 +25,10 @@ bookmarks = [] #will hold list of bookmark objs
 
 def main():
     "Main method"
+    #NOTE: in progress; open window and user interacts w/it 
+    window = GUIComponent.GUIComponent() #make window obj of gui class 
+    window.start() #call method to start it 
+
     #NOTE: add section for first time user later 
 
     #for returning users
