@@ -47,7 +47,7 @@ def addBookmark():
 
 def removeBookmark(bookmarks):
     """
-    Function: removes an exisitng bookmark from the list.
+    Function: removes an existing bookmark from the list.
     Return: 1 if sucessful, otherwise 0
     """
     title = input("Enter the title: ")
