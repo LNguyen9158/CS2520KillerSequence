@@ -23,6 +23,16 @@ bookmarks = [] #will hold list of bookmark objs
     read/write to file to save between sessions
 '''
 
+''' 
+    currentList = open("Bookmark.txt", "r+")
+    for i in currentList:
+         print(i, end="")
+    if len(bookmarks) != 0:
+        for i in range(len(bookmarks))
+            currentList.write(bookmarks[i])
+    currentList.close()
+'''
+
 def main():
     "Main method"
     #NOTE: in progress; open window and user interacts w/it 
@@ -33,6 +43,17 @@ def main():
 
     #NOTE: add section for first time user later 
 
+    '''
+    user = input("New user? Press y if yes, press n if no. ")
+        if user.lower() == "y":
+        newPassword = "Create new password: "
+        if newPassword != "":
+            password = newPassword
+            print("Password set.")
+        elif user.lower() == "n":
+            print("Fail to set Password. Please use the default password.")
+    '''
+        
     #for returning users
     # loggedIn = hm.verifyPassword(password) #will handle verifying user's password to saved one 
 
