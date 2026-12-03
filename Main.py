@@ -13,8 +13,9 @@ import HelperMethods as hm #import methods and access as hm
 import GUIComponent #import class for gui
 # import Bookmark #import class
 
-username = "user"
-password = "password" #user's saved password; NOTE: currently has placeholder
+#NOTE: currently is placeholder
+username = "user" #user's saved username
+password = "password" #user's saved password
 bookmarks = [] #will hold list of bookmark objs
 
 '''NOTE: maybe?
