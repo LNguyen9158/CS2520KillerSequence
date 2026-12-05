@@ -2,6 +2,7 @@ from tkinter import *
 import tkinter as tk
 # from tkinter import ttk
 import HelperMethods as hm
+import Bookmark
 
 class GUIComponent():
     "Handles the GUI part of the program"
@@ -36,6 +37,78 @@ class GUIComponent():
 
         loginScreen.tkraise()
 
+    bookmarks = [] # list of bookmark objects
+
+    def addToList(titleIn, chapterIn, notesIn, bookmarkList, bookmarkStatus):
+        "Adds a bookmark to list."
+        title = titleIn.get() 
+        chapter = chapterIn.get()
+        notes = notesIn.get()
+
+        if title == "":
+            bookmarkStatus.config(text="Please enter a title.")   # handles missing title
+            return
+        if chapter == "":
+            chapter = "1"
+        if notes == "":
+            notes = "No notes"
+        newBookmark = Bookmark.Bookmark(title, chapter, notes)
+
+        GUIComponent.bookmarks.append(newBookmark)  #adds bookmark to bookmark list
+        bookmarkList.insert(tk.END, f"{title} | Chapter: {chapter} | Note:{notes}") # adds row
+
+        #resets data for next bookmark
+        titleIn.delete(0, tk.END)
+        chapterIn.delete(0, tk.END)
+        notesIn.delete(0, tk.END)
+        bookmarkStatus.config(text="Bookmark added.")
+
+
+    def deleteFromList(bookmarkList, bookmarkStatus):
+        "Removes selected bookmarks."
+        selected = bookmarkList.curselection()
+        if len(selected) == 0:
+            bookmarkStatus.config(text="No bookmarks selected for removal.")
+        else:
+            index = selected[0] # row number of chosen bookmarks
+            del GUIComponent.bookmarks[index]   # removes from list
+            bookmarkList.delete(index)  # removes from listbox
+            bookmarkStatus.config(text="Bookmark(s) removed.")
+
+    def showBookmarks(root, initScreen):
+        "Displays bookmark screen"
+        bookmarkScreen = tk.Frame(root) #bookmark screen
+        bookmarkScreen.grid(row=0, column=0, sticky="nsew")
+
+        centerBookmark = tk.Frame(bookmarkScreen)
+        centerBookmark.place(relx=.5, rely=.5, anchor="center")
+        tk.Label(centerBookmark, text="Bookmarks").pack(pady=10)
+
+        bookmarkList = tk.Listbox(centerBookmark, width=55, height=8)
+        bookmarkList.pack(pady=5)
+        for bm in GUIComponent.bookmarks:
+            bookmarkList.insert(tk.END, f"{bm.returnTitle()} | Chapter: {bm.returnChapter()} | Note: {bm.returnNote()}")
+
+        tk.Label(centerBookmark, text="Title").pack(anchor="w")
+        titleIn = tk.Entry(centerBookmark)
+        titleIn.pack(fill="x")
+        tk.Label(centerBookmark, text="Chapter").pack(anchor="w")
+        chapIn=tk.Entry(centerBookmark)
+        chapIn.pack(fill="x")
+        tk.Label(centerBookmark, text="Note").pack(anchor="w")
+        noteIn=tk.Entry(centerBookmark)
+        noteIn.pack(fill="x")
+
+        bookmarkStatus = tk.Label(centerBookmark, text="")
+
+        tk.Button(centerBookmark, text="Add", width=10, command=lambda:GUIComponent.addToList(titleIn, chapIn, noteIn, bookmarkList, bookmarkStatus)).pack(pady=2)
+        tk.Button(centerBookmark, text="Delete selected", width=10, command=lambda:GUIComponent.deleteFromList(bookmarkList, bookmarkStatus)).pack(pady=2)
+        tk.Button(centerBookmark, text="Logout", width=10, command=initScreen.tkraise).pack(pady=2)
+        bookmarkStatus.pack()
+
+        bookmarkScreen.tkraise()
+
+
         
     def createWindow():   
         root = tk.Tk() #make root window 
@@ -56,6 +129,9 @@ class GUIComponent():
 
         tk.Button(centerInitScr, text="Login", command=lambda:GUIComponent.login(root, initScreen), width=10).pack()
         tk.Button(centerInitScr, text="Quit", command=root.destroy, width=5).pack()
+
+        #NOTE: for testing / seeing the bookmarks
+        tk.Button(centerInitScr, text="Bookmarks", command=lambda:GUIComponent.showBookmarks(root, initScreen), width=15).pack()
 
         # initScreen.tkraise()
         root.mainloop() #execute 
