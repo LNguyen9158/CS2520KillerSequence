@@ -8,8 +8,8 @@ Python database system that stores bookmarks and has log in and authentication
 4. Enter 'user' for username and 'password' for password 
 5. Enter title, chapter, note information and press 'Add' to add
 6. Scroll/select bookmark and press 'Delete Selected' to delete. 
-7. Logout to log out of database
-8. Quit or close window to exit program 
+7. 'Logout' to log out of database
+8. 'Quit' or close window to exit program 
 Notes: 
     can use tab to move through entry boxes/buttons
     use space to enter

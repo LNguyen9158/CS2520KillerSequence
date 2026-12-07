@@ -30,7 +30,6 @@ class Bookmark:
         """
         Function: edited note section
         Parameter: note info to change to
-            NOTE: maybe can change to add or edit note?
         """
         userChoice = None
         bad = True
