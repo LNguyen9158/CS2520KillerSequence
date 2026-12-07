@@ -6,6 +6,7 @@ import Bookmark
 
 class GUIComponent():
     "Handles the GUI part of the program"
+    bookmarks = [] # list of bookmark objects
 
     def login(root, initScreen):
         loginScreen = tk.Frame(root) #login screen 
@@ -36,8 +37,6 @@ class GUIComponent():
         tk.Button(centerLoginScr, text="Back", command=initScreen.tkraise, width=5).pack(pady=5) #return to initial screen 
 
         loginScreen.tkraise()
-
-    bookmarks = [] # list of bookmark objects
 
     def addToList(titleIn, chapterIn, notesIn, bookmarkList, bookmarkStatus):
         "Adds a bookmark to list."
