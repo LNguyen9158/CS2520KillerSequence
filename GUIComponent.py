@@ -7,26 +7,40 @@ class GUIComponent():
     "Handles the GUI part of the program"
 
     def verifyLogin(root, initScreen, userIn, passIn):
+        """
+        Function: verifies the user's login attempt
+            calls function that shows bookmarks screen when successful
+        Parameters:
+            root: window object; to be passed into showBookmarks function
+            initScreen: initial screen; to be passed into showBookmarks function
+            userIn: user's inputted username from respective entry box 
+            passIn: user's inputted password from respective entry box 
+        """
         import Main #to access vars
-        savedUser = Main.username
+        savedUser = Main.username #saved to separate variables for readability
         savedPW = Main.password
         user =  userIn.get()
         password = passIn.get()
-        if user == savedUser and password == savedPW:
+        if user == savedUser and password == savedPW: #compare input to saved username and pw 
             # messagebox.showinfo('Yay!', "Successful Login")
             GUIComponent.showBookmarks(root, initScreen) #call bookmarks screen
-        else:
+        else: #pop-up error message box when incorrect 
             messagebox.showerror('Hmm...', "Invalid user or password")
 
 
     def login(root, initScreen):
+        """
+        Function: handles login screen and logging in 
+        Parameters: 
+            root: window object 
+            initScreen: initial screen Frame object 
+        """
         loginScreen = tk.Frame(root) #login screen 
 
         #login screen widgets 
         loginScreen.grid(row = 0, column=0, sticky="nsew") 
-        # tk.Label(loginScreen, text='Log into Bookmark Database', font=("Font", 15)).pack(side='top',pady=10) #title of screen 
         
-        centerLoginScr = tk.Frame(loginScreen)
+        centerLoginScr = tk.Frame(loginScreen) #center login screen appearance
         centerLoginScr.place(relx=.5,rely = .5, anchor="center") 
         tk.Label(centerLoginScr, text='Log into Bookmark Database', font=("Font", 15)).pack(side='top',pady=10) #title of screen 
         #NOTE: REPLACE IMAGE, optional welcome image 
@@ -35,7 +49,7 @@ class GUIComponent():
         # wL.image = welcomeImage
         # wL.pack()
 
-        tk.Label(centerLoginScr, text='Enter username').pack(anchor='w')
+        tk.Label(centerLoginScr, text='Enter username').pack(anchor='w') 
         usernameBox = tk.Entry(centerLoginScr) # username entry box 
         usernameBox.pack(fill='x')
         
@@ -43,6 +57,7 @@ class GUIComponent():
         userPWBox = tk.Entry(centerLoginScr, show='*') #pw entry box 
         userPWBox.pack(fill='x')
 
+        #sign in button (will check inputs when clicked)
         tk.Button(centerLoginScr, text="Sign In", command=lambda:GUIComponent.verifyLogin(root, initScreen, usernameBox, userPWBox), width=10).pack()
         tk.Button(centerLoginScr, text="Back", command=initScreen.tkraise, width=5).pack(pady=2) #return to initial screen 
 
@@ -65,7 +80,7 @@ class GUIComponent():
         newBookmark = Bookmark.Bookmark(title, chapter, notes)
 
         Main.bookmarks.append(newBookmark)  #adds bookmark to bookmark list
-        bookmarkList.insert(tk.END, f"{title} | Chapter: {chapter} | Note:{notes}") # adds row
+        bookmarkList.insert(tk.END, f"{title} | Chapter: {chapter} | Note: {notes}") # adds row
 
         #resets data for next bookmark
         titleIn.delete(0, tk.END)
@@ -123,6 +138,9 @@ class GUIComponent():
 
         
     def createWindow():   
+        """
+        Function: creates the window 
+        """
         root = tk.Tk() #make root window 
         root.title("Bookmark Database") #set title of window
         root.geometry('640x480') #set window size 
@@ -145,7 +163,6 @@ class GUIComponent():
         #NOTE: for testing / seeing the bookmarks
         # tk.Button(centerInitScr, text="Bookmarks", command=lambda:GUIComponent.showBookmarks(root, initScreen), width=15).pack()
 
-        # initScreen.tkraise()
         root.mainloop() #execute 
 
     def start(self):
