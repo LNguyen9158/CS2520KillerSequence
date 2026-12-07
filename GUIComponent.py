@@ -8,7 +8,7 @@ import Bookmark
 class GUIComponent():
     "Handles the GUI part of the program"
 
-    def verifyLogin(root, userIn, passIn):
+    def verifyLogin(root, initScreen, userIn, passIn):
         import Main #to access vars
         savedUser = Main.username
         savedPW = Main.password
@@ -16,7 +16,7 @@ class GUIComponent():
         password = passIn.get()
         if user == savedUser and password == savedPW:
             # messagebox.showinfo('Yay!', "Successful Login")
-            GUIComponent.showBookmarks(root) #call bookmarks screen
+            GUIComponent.showBookmarks(root, initScreen) #call bookmarks screen
         else:
             messagebox.showerror('Hmm...', "Invalid user or password")
 
@@ -45,8 +45,8 @@ class GUIComponent():
         userPWBox = tk.Entry(centerLoginScr, show='*') #pw entry box 
         userPWBox.pack(fill='x')
 
-        tk.Button(centerLoginScr, text="Sign In", command=lambda:GUIComponent.verifyLogin(root, usernameBox, userPWBox)).pack(pady=5)
-        tk.Button(centerLoginScr, text="Back", command=initScreen.tkraise, width=5).pack(pady=5) #return to initial screen 
+        tk.Button(centerLoginScr, text="Sign In", command=lambda:GUIComponent.verifyLogin(root, initScreen, usernameBox, userPWBox), width=10).pack()
+        tk.Button(centerLoginScr, text="Back", command=initScreen.tkraise, width=5).pack(pady=2) #return to initial screen 
 
         loginScreen.tkraise()
 
@@ -88,7 +88,7 @@ class GUIComponent():
             bookmarkList.delete(index)  # removes from listbox
             bookmarkStatus.config(text="Bookmark(s) removed.")
 
-    def showBookmarks(root):
+    def showBookmarks(root, initScreen):
         "Displays bookmark screen"
         import Main
         bookmarkScreen = tk.Frame(root) #bookmark screen
@@ -115,9 +115,9 @@ class GUIComponent():
 
         bookmarkStatus = tk.Label(centerBookmark, text="")
 
-        tk.Button(centerBookmark, text="Add", width=10, command=lambda:GUIComponent.addToList(titleIn, chapIn, noteIn, bookmarkList, bookmarkStatus)).pack(pady=2)
-        tk.Button(centerBookmark, text="Delete selected", width=10, command=lambda:GUIComponent.deleteFromList(bookmarkList, bookmarkStatus)).pack(pady=2)
-        # tk.Button(centerBookmark, text="Logout", width=10, command=initScreen.tkraise).pack(pady=2)
+        tk.Button(centerBookmark, text="Add", width=15, command=lambda:GUIComponent.addToList(titleIn, chapIn, noteIn, bookmarkList, bookmarkStatus)).pack(pady=2)
+        tk.Button(centerBookmark, text="Delete Selected", width=15, command=lambda:GUIComponent.deleteFromList(bookmarkList, bookmarkStatus)).pack(pady=2)
+        tk.Button(centerBookmark, text="Logout", width=10, command=initScreen.tkraise).pack(pady=10)
         bookmarkStatus.pack()
 
         bookmarkScreen.tkraise()
