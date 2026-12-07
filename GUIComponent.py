@@ -158,7 +158,7 @@ class GUIComponent():
         tk.Button(centerInitScr, text="Quit", command=root.destroy, width=5).pack()
 
         #NOTE: for testing / seeing the bookmarks
-        tk.Button(centerInitScr, text="Bookmarks", command=lambda:GUIComponent.showBookmarks(root, initScreen), width=15).pack()
+        # tk.Button(centerInitScr, text="Bookmarks", command=lambda:GUIComponent.showBookmarks(root, initScreen), width=15).pack()
 
         root.mainloop() #execute 
 
