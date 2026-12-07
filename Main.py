@@ -6,10 +6,10 @@ Team Names: Ernesto Gastelum, Leanne Guerrero, Lacey N., Breanna Ramos
 Project Name: Bookmark Database
 Project Description: 
     Database system that stores information of bookmarks. Login, authentication, GUI components.
-Date Last Updated: 12/2/26
+Date Last Updated: 12/7/26
 """
 # import tkinter
-import HelperMethods as hm #import methods and access as hm
+# import HelperMethods as hm #import methods and access as hm
 import GUIComponent #import class for gui
 # import Bookmark #import class
 
