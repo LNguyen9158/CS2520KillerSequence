@@ -6,6 +6,7 @@ class Bookmark:
     title = "ehe"
     chap = "S1 E3"
     note = "yeh"
+    bookmarks = [] #will hold list of bookmark objs
 
     def __init__(self, title="", ch="1", note="No notes"):
         """
@@ -18,6 +19,17 @@ class Bookmark:
 
     def __str__(self):
         return f"{self.title}\n\tChapter: {self.chap}\tNote: {self.note}"
+
+    def to_dict(self):
+        return {
+            "title": self.title,
+            "chapter": self.chap,
+            "note": self.note
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["title"], data["chapter"], data["note"])
 
     def editChap(self, ch):
         """

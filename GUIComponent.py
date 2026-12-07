@@ -65,7 +65,6 @@ class GUIComponent():
 
     def addToList(titleIn, chapterIn, notesIn, bookmarkList, bookmarkStatus):
         "Adds a bookmark to list."
-        import Main
         title = titleIn.get() 
         chapter = chapterIn.get()
         notes = notesIn.get()
@@ -79,7 +78,7 @@ class GUIComponent():
             notes = "No notes"
         newBookmark = Bookmark.Bookmark(title, chapter, notes)
 
-        Main.bookmarks.append(newBookmark)  #adds bookmark to bookmark list
+        Bookmark.Bookmark.bookmarks.append(newBookmark)  #adds bookmark to bookmark list
         bookmarkList.insert(tk.END, f"{title} | Chapter: {chapter} | Note: {notes}") # adds row
 
         #resets data for next bookmark
@@ -91,19 +90,17 @@ class GUIComponent():
 
     def deleteFromList(bookmarkList, bookmarkStatus):
         "Removes selected bookmarks."
-        import Main
         selected = bookmarkList.curselection()
         if len(selected) == 0:
             bookmarkStatus.config(text="No bookmarks selected for removal.")
         else:
             index = selected[0] # row number of chosen bookmarks
-            del Main.bookmarks[index]   # removes from list
+            del Bookmark.Bookmark.bookmarks[index]   # removes from list
             bookmarkList.delete(index)  # removes from listbox
             bookmarkStatus.config(text="Bookmark(s) removed.")
 
     def showBookmarks(root, initScreen):
         "Displays bookmark screen"
-        import Main
         bookmarkScreen = tk.Frame(root) #bookmark screen
         bookmarkScreen.grid(row=0, column=0, sticky="nsew")
 
@@ -113,7 +110,7 @@ class GUIComponent():
 
         bookmarkList = tk.Listbox(centerBookmark, width=55, height=8)
         bookmarkList.pack(pady=5)
-        for bm in Main.bookmarks:
+        for bm in Bookmark.Bookmark.bookmarks:
             bookmarkList.insert(tk.END, f"{bm.returnTitle()} | Chapter: {bm.returnChapter()} | Note: {bm.returnNote()}")
 
         tk.Label(centerBookmark, text="Title").pack(anchor="w")
@@ -161,7 +158,7 @@ class GUIComponent():
         tk.Button(centerInitScr, text="Quit", command=root.destroy, width=5).pack()
 
         #NOTE: for testing / seeing the bookmarks
-        # tk.Button(centerInitScr, text="Bookmarks", command=lambda:GUIComponent.showBookmarks(root, initScreen), width=15).pack()
+        tk.Button(centerInitScr, text="Bookmarks", command=lambda:GUIComponent.showBookmarks(root, initScreen), width=15).pack()
 
         root.mainloop() #execute 
 
