@@ -10,9 +10,10 @@ Python database system that stores bookmarks and has log in and authentication
 6. Scroll/select bookmark and press 'Delete Selected' to delete. 
 7. 'Logout' to log out of database
 8. 'Quit' or close window to exit program 
+
 Notes: 
-    can use tab to move through entry boxes/buttons
-    use space to enter
+* can use tab to move through entry boxes/buttons
+* use space to enter
 
 # Presentation Link
 [Project Presentation] (https://docs.google.com/presentation/d/1IejJtnCp61nqS5qX3s6dG-ilias0rXAioEUR7INuT5A/edit?usp=sharing)
