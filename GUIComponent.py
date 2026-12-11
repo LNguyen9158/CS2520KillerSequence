@@ -65,9 +65,12 @@ class GUIComponent():
 
     def addToList(titleIn, chapterIn, notesIn, bookmarkList, bookmarkStatus):
         "Adds a bookmark to list."
-        title = titleIn.get() 
-        chapter = chapterIn.get()
-        notes = notesIn.get()
+        title = titleIn.get().strip()
+        chapter = chapterIn.get().strip()
+        notes = notesIn.get().strip()
+
+        if not GUIComponent.validateInput(title, chapter, notes, bookmarkStatus):
+            return
 
         if title == "":
             bookmarkStatus.config(text="Please enter a title.")   # handles missing title
@@ -99,6 +102,83 @@ class GUIComponent():
             bookmarkList.delete(index)  # removes from listbox
             bookmarkStatus.config(text="Bookmark(s) removed.")
 
+    def validateInput(title, chapter, notes, bookmarkStatus):
+        "Checks if bookmark information is valid."
+
+        if title.strip() == "":
+            bookmarkStatus.config(text="Please enter a title.")
+            return False
+
+        if len(title) > 100:
+            bookmarkStatus.config(text="Title is too long.")
+            return False
+
+        if len(chapter) > 30:
+            bookmarkStatus.config(text="Chapter is too long.")
+            return False
+
+        if len(notes) > 250:
+            bookmarkStatus.config(text="Note is too long.")
+            return False
+
+        return True
+
+    def editSelected(titleIn, chapterIn, notesIn, bookmarkList, bookmarkStatus):
+        "Loads selected bookmark into entry boxes."
+        selected = bookmarkList.curselection()
+
+        if len(selected) == 0:
+            bookmarkStatus.config(text="No bookmark selected.")
+            return
+
+        index = selected[0]
+        bm = Bookmark.Bookmark.bookmarks[index]
+
+        titleIn.delete(0, tk.END)
+        chapterIn.delete(0, tk.END)
+        notesIn.delete(0, tk.END)
+
+        titleIn.insert(0, bm.returnTitle())
+        chapterIn.insert(0, bm.returnChapter())
+        notesIn.insert(0, bm.returnNote())
+
+        bookmarkStatus.config(text="Editing bookmark.")
+
+    def saveChanges(titleIn, chapterIn, notesIn, bookmarkList, bookmarkStatus):
+        "Saves changes to selected bookmark."
+        selected = bookmarkList.curselection()
+
+        if len(selected) == 0:
+            bookmarkStatus.config(text="No bookmark selected.")
+            return
+
+        index = selected[0]
+
+        title = titleIn.get().strip()
+        chapter = chapterIn.get().strip()
+        notes = notesIn.get().strip()
+
+        if not GUIComponent.validateInput(title, chapter, notes, bookmarkStatus):
+            return
+
+        if chapter == "":
+            chapter = "1"
+
+        if notes == "":
+            notes = "No notes"
+
+        bm = Bookmark.Bookmark.bookmarks[index]
+
+        bm.title = title
+        bm.editChap(chapter)
+        bm.note = notes
+
+        bookmarkList.delete(index)
+        bookmarkList.insert(index, f"{title} | Chapter: {chapter} | Note: {notes}")
+        bookmarkList.selection_set(index)
+
+        bookmarkStatus.config(text="Bookmark updated.")
+
     def showBookmarks(root, initScreen):
         "Displays bookmark screen"
         bookmarkScreen = tk.Frame(root) #bookmark screen
@@ -108,7 +188,7 @@ class GUIComponent():
         centerBookmark.place(relx=.5, rely=.5, anchor="center")
         tk.Label(centerBookmark, text="Bookmarks").pack(pady=10)
 
-        bookmarkList = tk.Listbox(centerBookmark, width=55, height=8)
+        bookmarkList = tk.Listbox(centerBookmark, width=55, height=8, exportselection=False)
         bookmarkList.pack(pady=5)
         for bm in Bookmark.Bookmark.bookmarks:
             bookmarkList.insert(tk.END, f"{bm.returnTitle()} | Chapter: {bm.returnChapter()} | Note: {bm.returnNote()}")
@@ -126,6 +206,8 @@ class GUIComponent():
         bookmarkStatus = tk.Label(centerBookmark, text="")
 
         tk.Button(centerBookmark, text="Add", width=15, command=lambda:GUIComponent.addToList(titleIn, chapIn, noteIn, bookmarkList, bookmarkStatus)).pack(pady=2)
+        tk.Button(centerBookmark, text="Edit Selected", width=15, command=lambda:GUIComponent.editSelected(titleIn, chapIn, noteIn, bookmarkList, bookmarkStatus)).pack(pady=2)
+        tk.Button(centerBookmark, text="Save Changes", width=15, command=lambda:GUIComponent.saveChanges(titleIn, chapIn, noteIn, bookmarkList, bookmarkStatus)).pack(pady=2)
         tk.Button(centerBookmark, text="Delete Selected", width=15, command=lambda:GUIComponent.deleteFromList(bookmarkList, bookmarkStatus)).pack(pady=2)
         tk.Button(centerBookmark, text="Logout", width=10, command=initScreen.tkraise).pack(pady=10)
         bookmarkStatus.pack()
@@ -140,7 +222,7 @@ class GUIComponent():
         """
         root = tk.Tk() #make root window 
         root.title("Bookmark Database") #set title of window
-        root.geometry('640x480') #set window size 
+        root.geometry('640x560') #set window size
         root.grid_rowconfigure(0, weight=1)
         root.grid_columnconfigure(0, weight=1)
     
